@@ -1,78 +1,65 @@
-
 <!DOCTYPE html>
 <html lang="sv">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#101827">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1020">
+  <meta name="description" content="Smartverktyg samlar användbara digitala verktyg och roliga minispel på ett ställe.">
   <title>Smartverktyg | Verktyg & spel</title>
-  <link rel="stylesheet" href="styles.css">
-  <script src="theme.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/theme.js"></script>
 </head>
 <body>
- 
 <header class="site-header">
-  <a class="logo" href="index.html">⚡ Smartverktyg</a>
-
+  <a class="logo" href="/"> <span class="logo-mark">⚡</span> Smartverktyg</a>
   <p>Smarta verktyg. Roliga spel. Allt på ett ställe.</p>
-
-  <a class="account-link" href="/konto/">
-    👤 Mitt konto
-   
-<a class="settings-button" href="konto/installningar.html">
-  <span class="settings-button-icon">⚙</span>
-  <span class="settings-button-text">
-    <strong>Mina inställningar</strong>
-    <small>Anpassa ditt konto</small>
-  </span>
-  <span class="settings-button-arrow">›</span>
-</a>
-
-  </a>
+  <div class="header-actions">
+    <a class="account-link" href="/konto/">👤 Mitt konto</a>
+    <a class="settings-button" href="/konto/installningar.html" aria-label="Inställningar">⚙️</a>
+  </div>
 </header>
-
-
-  <main class="home">
-    <section class="hero">
-      <span class="eyebrow">DIN DIGITALA VERKTYGSLÅDA</span>
-      <h1>Vad vill du göra idag?</h1>
-      <p>Välj ett verktyg eller starta ett spel.</p>
-      <input id="search" type="search" placeholder="Sök verktyg och spel..." aria-label="Sök">
-    </section>
-
-    <nav class="filters" aria-label="Filtrera">
-      <button class="filter active" data-filter="all">Alla</button>
-      <button class="filter" data-filter="tool">Verktyg</button>
-      <button class="filter" data-filter="game">Spel</button>
-    </nav>
-
-    <section class="catalog">
-      <h2>🧰 Verktyg</h2>
-      <div class="card-grid" id="tools-grid">
-        <a class="tool-card" data-category="tool" href="tools/calculator.html"><span>🧮</span><h3>Calculator</h3><p>Räkna snabbt och enkelt.</p></a>
-        <a class="tool-card" data-category="tool" href="tools/todo.html"><span>✅</span><h3>Att göra</h3><p>Planera dina uppgifter.</p></a>
-        <a class="tool-card" data-category="tool" href="tools/notes.html"><span>📝</span><h3>Anteckningar</h3><p>Spara dina idéer.</p></a>
-        <a class="tool-card" data-category="tool" href="tools/timer.html"><span>⏱️</span><h3>Timer</h3><p>Håll koll på tiden.</p></a>
-        <a class="tool-card" data-category="tool" href="tools/password.html"><span>🔐</span><h3>Lösenord</h3><p>Skapa starka lösenord.</p></a>
-        <a class="tool-card" data-category="tool" href="tools/converter.html"><span>📏</span><h3>Omvandlare</h3><p>Omvandla olika mått.</p></a>
-        <a class="tool-card" data-category="tool" href="tools/percent.html"><span>💯</span><h3>Procent</h3><p>Beräkna procent och rabatt.</p></a>
-        <a class="tool-card" data-category="tool" href="tools/picker.html"><span>🎲</span><h3>Slumpväljare</h3><p>Låt slumpen bestämma.</p></a>
-      </div>
-
-      <h2>🎮 Spel</h2>
-      <div class="card-grid" id="games-grid">
-        <a class="tool-card" data-category="game" href="games/tictactoe.html"><span>⭕</span><h3>Tre i rad</h3><p>Utmana en vän.</p></a>
-        <a class="tool-card" data-category="game" href="games/memory.html"><span>🧠</span><h3>Memory</h3><p>Hitta alla par.</p></a>
-        <a class="tool-card" data-category="game" href="games/reaction.html"><span>⚡</span><h3>Reaktionstest</h3><p>Testa dina reflexer.</p></a>
-      </div>
-
-      <p id="empty-message" hidden>Inga resultat hittades. Prova en annan sökning.</p>
-    </section>
-  </main>
-
-  <footer>⚡ Smartverktyg · Din verktygslåda på nätet</footer>
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="supabase.js"></script>
-  <script src="app.js"></script>
+<main class="home">
+  <section class="hero">
+    <span class="eyebrow"><span class="pulse"></span> DIN DIGITALA VERKTYGSLÅDA</span>
+    <h1>Vad vill du <span class="gradient-text">göra idag?</span></h1>
+    <p>Små smarta verktyg och spel som gör vardagen lite roligare.</p>
+    <label class="search-wrap"><span>⌕</span><input id="search" type="search" placeholder="Sök bland verktyg och spel..." aria-label="Sök verktyg och spel"><kbd>⌘ K</kbd></label>
+    <div class="hero-stats"><span><b>10+</b> verktyg</span><i></i><span><b>5+</b> spel</span><i></i><span><b>100%</b> gratis</span></div>
+  </section>
+  <nav class="filters" aria-label="Filtrera innehåll">
+    <button class="filter active" data-filter="all">✨ Alla</button>
+    <button class="filter" data-filter="tool">🧰 Verktyg</button>
+    <button class="filter" data-filter="game">🎮 Spel</button>
+  </nav>
+  <section class="catalog">
+    <div class="section-heading"><div><span class="section-kicker">JOBBA SMARTARE</span><h2>🧰 Verktyg</h2></div><span class="section-count">Din digitala verktygslåda</span></div>
+    <div class="card-grid">
+      <a class="tool-card" data-category="tool" href="/tools/calculator.html"><span class="card-icon purple">🧮</span><h3>Miniräknare</h3><p>Räkna snabbt och enkelt.</p><span class="card-arrow">↗</span></a>
+      <a class="tool-card" data-category="tool" href="/tools/todo.html"><span class="card-icon blue">✅</span><h3>Att göra-lista</h3><p>Få koll på dagens uppgifter.</p><span class="card-arrow">↗</span></a>
+      <a class="tool-card" data-category="tool" href="/tools/notes.html"><span class="card-icon pink">📝</span><h3>Anteckningar</h3><p>Fånga idéerna innan de flyger iväg.</p><span class="card-arrow">↗</span></a>
+      <a class="tool-card" data-category="tool" href="/tools/timer.html"><span class="card-icon orange">⏱️</span><h3>Timer</h3><p>Håll fokus och koll på tiden.</p><span class="card-arrow">↗</span></a>
+      <a class="tool-card" data-category="tool" href="/tools/password.html"><span class="card-icon green">🔐</span><h3>Lösenordsgenerator</h3><p>Skapa starka lösenord.</p><span class="card-arrow">↗</span></a>
+      <a class="tool-card" data-category="tool" href="/tools/converter.html"><span class="card-icon cyan">📏</span><h3>Omvandlare</h3><p>Omvandla mått och enheter.</p><span class="card-arrow">↗</span></a>
+      <a class="tool-card" data-category="tool" href="/tools/percent.html"><span class="card-icon yellow">💯</span><h3>Procenträknare</h3><p>Räkna ut procent och rabatt.</p><span class="card-arrow">↗</span></a>
+      <a class="tool-card" data-category="tool" href="/tools/picker.html"><span class="card-icon violet">🎲</span><h3>Slumpväljare</h3><p>Låt slumpen fatta beslutet.</p><span class="card-arrow">↗</span></a>
+      <a class="tool-card" data-category="tool" href="/tools/stopwatch.html"><span class="card-icon blue">⏲️</span><h3>Stoppur</h3><p>Ta tid på precis vad du vill.</p><span class="card-arrow">↗</span></a>
+      <a class="tool-card" data-category="tool" href="/tools/word-counter.html"><span class="card-icon pink">🔤</span><h3>Or räknare</h3><p>Räkna ord, tecken och meningar.</p><span class="card-arrow">↗</span></a>
+    </div>
+    <div class="section-heading game-heading"><div><span class="section-kicker">TA EN PAUS</span><h2>🎮 Spel</h2></div><span class="section-count">Snabba spel direkt i webbläsaren</span></div>
+    <div class="card-grid">
+      <a class="tool-card" data-category="game" href="/games/tictactoe.html"><span class="card-icon pink">⭕</span><h3>Tre i rad</h3><p>Utmana en vän i klassikern.</p><span class="card-arrow">↗</span></a>
+      <a class="tool-card" data-category="game" href="/games/memory.html"><span class="card-icon violet">🧠</span><h3>Memory</h3><p>Vänd kort och hitta alla par.</p><span class="card-arrow">↗</span></a>
+      <a class="tool-card" data-category="game" href="/games/reaction.html"><span class="card-icon yellow">⚡</span><h3>Reaktionstest</h3><p>Hur snabba är dina reflexer?</p><span class="card-arrow">↗</span></a>
+      <a class="tool-card" data-category="game" href="/games/number-guess.html"><span class="card-icon blue">🔢</span><h3>Gissa talet</h3><p>Hitta det hemliga talet.</p><span class="card-arrow">↗</span></a>
+      <a class="tool-card" data-category="game" href="/games/snake.html"><span class="card-icon green">🐍</span><h3>Snake</h3><p>Ät, väx och undvik svansen.</p><span class="card-arrow">↗</span></a>
+    </div>
+    <p id="empty-message" hidden>Inga resultat hittades. Prova en annan sökning.</p>
+  </section>
+</main>
+<footer><span class="logo-mark">⚡</span> Smartverktyg <span>·</span> Byggt för nytta och nöje.</footer>
+<script src="/app.js"></script>
 </body>
 </html>
